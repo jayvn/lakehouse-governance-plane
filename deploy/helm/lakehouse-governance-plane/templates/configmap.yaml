@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "lakehouse-governance-plane.fullname" . }}-config
+  labels:
+    {{- include "lakehouse-governance-plane.labels" . | nindent 4 }}
+data:
+  GOV_KAFKA_BROKERS: {{ .Values.config.kafkaBrokers | quote }}
+  GOV_KAFKA_TOPIC: {{ .Values.config.kafkaTopic | quote }}
+  GOV_CONSUMER_GROUP: {{ .Values.config.consumerGroup | quote }}
+  GOV_ICEBERG_WAREHOUSE_URI: {{ .Values.config.icebergWarehouseUri | quote }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.config.otelEndpoint | quote }}
+  GOV_BATCH_SIZE: {{ .Values.config.batchSize | quote }}
+  GOV_POLICY_ID: {{ .Values.config.policyId | quote }}

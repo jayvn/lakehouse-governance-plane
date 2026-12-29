@@ -1,0 +1,31 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "lakehouse-governance-plane.fullname" . }}
+  labels:
+    {{- include "lakehouse-governance-plane.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "lakehouse-governance-plane.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress: []
+  egress:
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - ports:
+        - protocol: TCP
+          port: {{ .Values.networkPolicy.kafkaPort }}
+        - protocol: TCP
+          port: {{ .Values.networkPolicy.otlpGrpcPort }}
+        - protocol: TCP
+          port: {{ .Values.networkPolicy.otlpHttpPort }}
+        - protocol: TCP
+          port: 443
+{{- end }}

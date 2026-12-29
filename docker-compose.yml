@@ -1,0 +1,59 @@
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.3.1
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092,OUTSIDE://0.0.0.0:19092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092,OUTSIDE://localhost:19092
+    ports:
+      - "19092:19092"
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.114.0
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+
+  governance-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    environment:
+      GOV_KAFKA_BROKERS: redpanda:9092
+      GOV_KAFKA_TOPIC: telemetry.raw.v1
+      GOV_CONSUMER_GROUP: lakehouse-governance-plane-v1
+      OTEL_SERVICE_NAME: lakehouse-governance-plane
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    volumes:
+      - ./policies:/app/policies:ro
+      - governance_workspace:/data/workspace
+    command:
+      - --data-dir
+      - /data/workspace
+      - --policy
+      - /app/policies/governance.yaml
+      - run
+      - --purpose
+      - ml_training
+      - --max-records
+      - "500"
+
+volumes:
+  governance_workspace:

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.gov_plane_data/
+dist/
+build/
+*.egg-info/
+.terraform/
+*.tfstate
+*.tfstate.*

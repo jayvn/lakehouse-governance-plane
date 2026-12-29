@@ -1,0 +1,68 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/jayvn/lakehouse-governance-plane
+  pullPolicy: IfNotPresent
+  tag: "0.1.0"
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+  # Example AWS EKS IRSA annotation:
+  # eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/lakehouse-governance-worker
+
+podAnnotations:
+  prometheus.io/scrape: "false"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: true
+  kafkaPort: 9092
+  otlpGrpcPort: 4317
+  otlpHttpPort: 4318
+
+config:
+  kafkaBrokers: "redpanda.streaming.svc.cluster.local:9092"
+  kafkaTopic: "telemetry.raw.v1"
+  consumerGroup: "lakehouse-governance-plane-v1"
+  icebergWarehouseUri: "s3://alpine-governed-lakehouse-eu-central-2/warehouse"
+  otelEndpoint: "http://otel-collector.observability.svc.cluster.local:4318"
+  batchSize: "500"
+  policyId: "ch-eu-governed-lakehouse-v1"

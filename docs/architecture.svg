@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="580" viewBox="0 0 1060 580">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="580" fill="#0d1117" rx="14"/>
+  <rect x="14" y="14" width="1032" height="552" fill="none" stroke="#1e293b" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="36" y="48" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="700">lakehouse-governance-plane — End-to-End Streaming Governance &amp; Lakehouse Architecture</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">100% Synthetic Swiss Multi-Domain Telemetry · Zero-Leak Fail-Closed Gate · Apache Iceberg v2 · OpenLineage · OpenTelemetry · K8s/Helm + AWS Terraform</text>
+
+  <!-- Stage 1: Streaming Ingestion -->
+  <rect x="34" y="100" width="210" height="196" fill="#111827" stroke="#38bdf8" stroke-width="1.6" rx="10"/>
+  <text x="48" y="124" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">1. Streaming Ingestion</text>
+  <text x="48" y="146" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Partitioned WAL / Kafka</text>
+  <text x="48" y="165" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Crash-Safe Offset Commits</text>
+  <text x="48" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• SQLite Idempotent Dedup</text>
+  <text x="48" y="203" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Event-Time Watermarking</text>
+  <text x="48" y="222" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Pydantic Schema Gate</text>
+  <rect x="48" y="242" width="182" height="40" fill="#1f1620" stroke="#f59e0b" stroke-width="1.1" rx="6"/>
+  <text x="58" y="259" fill="#fbbf24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600">Quarantine Side Outputs</text>
+  <text x="58" y="274" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">DLQ (malformed) · Late Events</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="244" y1="185" x2="282" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Policy-as-Code & Zero-Leak Gate -->
+  <rect x="286" y="100" width="248" height="196" fill="#111827" stroke="#a855f7" stroke-width="1.6" rx="10"/>
+  <text x="300" y="124" fill="#c084fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">2. Policy-as-Code Governance</text>
+  <text x="300" y="146" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• YAML Policy + SHA-256 Digest</text>
+  <text x="300" y="165" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Swiss AHV / MOD-97 IBAN / MRN</text>
+  <text x="300" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• HMAC-SHA256 Pseudonymization</text>
+  <text x="300" y="203" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Consent, Purpose &amp; k-Anon / l-Div</text>
+  <text x="300" y="222" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Agentic RAG Prompt/SQL Guard</text>
+  <rect x="300" y="242" width="220" height="40" fill="#11261e" stroke="#22c55e" stroke-width="1.2" rx="6"/>
+  <text x="310" y="259" fill="#4ade80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Fail-Closed Zero-Leak Verifier</text>
+  <text x="310" y="274" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Aborts commit + holds offsets on leak</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="534" y1="185" x2="572" y2="185" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Stage 3: Open Lakehouse & Snowflake Interop -->
+  <rect x="576" y="100" width="230" height="196" fill="#111827" stroke="#22c55e" stroke-width="1.6" rx="10"/>
+  <text x="590" y="124" fill="#4ade80" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">3. Open Lakehouse Storage</text>
+  <text x="590" y="146" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Apache Iceberg v2 (PyIceberg)</text>
+  <text x="590" y="165" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• PyArrow Parquet + Snapshots</text>
+  <text x="590" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Snapshot Time-Travel Queries</text>
+  <text x="590" y="203" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• DuckDB Read-Only SQL Guard</text>
+  <rect x="590" y="226" width="202" height="56" fill="#0f1d2e" stroke="#38bdf8" stroke-width="1.1" rx="6"/>
+  <text x="600" y="244" fill="#7dd3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Snowflake DDL Compiler</text>
+  <text x="600" y="260" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">External Iceberg · Tags · Masking</text>
+  <text x="600" y="274" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">&amp; Row Access Policies (sqlglot)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="806" y1="185" x2="840" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: MLOps Drift & Retrain -->
+  <rect x="844" y="100" width="182" height="196" fill="#111827" stroke="#f59e0b" stroke-width="1.6" rx="10"/>
+  <text x="858" y="124" fill="#fbbf24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">4. MLOps Drift Gate</text>
+  <text x="858" y="146" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• PSI (Population Shift)</text>
+  <text x="858" y="165" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• 2-Sample KS Statistic</text>
+  <text x="858" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Null-Rate Regression</text>
+  <text x="858" y="203" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Anomaly-Burst Watch</text>
+  <rect x="858" y="226" width="154" height="56" fill="#231814" stroke="#f97316" stroke-width="1.1" rx="6"/>
+  <text x="868" y="244" fill="#fb923c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Automated Retrain</text>
+  <text x="868" y="260" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">retrain_triggers.jsonl</text>
+  <text x="868" y="274" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">tied to Iceberg snap ID</text>
+
+  <!-- Cross-cutting Control Plane: DAG, OpenLineage, OpenTelemetry -->
+  <rect x="34" y="326" width="992" height="96" fill="#131c2e" stroke="#475569" stroke-width="1.4" rx="10"/>
+  <text x="52" y="350" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Cross-Cutting Control Plane — Orchestration, Provenance &amp; Telemetry</text>
+
+  <rect x="52" y="362" width="302" height="46" fill="#0f172a" stroke="#38bdf8" stroke-width="1" rx="6"/>
+  <text x="64" y="381" fill="#7dd3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">Topological DAG Orchestrator</text>
+  <text x="64" y="398" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Kahn sort · retries · atomic commit after zero-leak</text>
+
+  <rect x="372" y="362" width="316" height="46" fill="#0f172a" stroke="#a855f7" stroke-width="1" rx="6"/>
+  <text x="384" y="381" fill="#d8b4fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">OpenLineage v2 Provenance</text>
+  <text x="384" y="398" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">START/COMPLETE/FAIL + column-level mask lineage</text>
+
+  <rect x="706" y="362" width="302" height="46" fill="#0f172a" stroke="#22c55e" stroke-width="1" rx="6"/>
+  <text x="718" y="381" fill="#86efac" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">OpenTelemetry Distributed Traces</text>
+  <text x="718" y="398" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">W3C traceparent spans per DAG stage → JSONL/OTLP</text>
+
+  <!-- Vertical connectors down to control plane -->
+  <line x1="139" y1="296" x2="139" y2="326" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="410" y1="296" x2="410" y2="326" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="691" y1="296" x2="691" y2="326" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="935" y1="296" x2="935" y2="326" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- Cloud-Native Deployment Layer -->
+  <rect x="34" y="444" width="992" height="104" fill="#101826" stroke="#334155" stroke-width="1.4" rx="10"/>
+  <text x="52" y="468" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Cloud-Native Deployment &amp; Infrastructure-as-Code (CI-Validated)</text>
+
+  <rect x="52" y="480" width="302" height="54" fill="#0f172a" stroke="#64748b" stroke-width="1" rx="6"/>
+  <text x="64" y="499" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">Container &amp; Local Stack</text>
+  <text x="64" y="516" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Multi-stage non-root Dockerfile (UID 10001)</text>
+  <text x="64" y="529" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">docker-compose: Redpanda + OTel Collector</text>
+
+  <rect x="372" y="480" width="316" height="54" fill="#0f172a" stroke="#64748b" stroke-width="1" rx="6"/>
+  <text x="384" y="499" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">Kubernetes Helm Chart</text>
+  <text x="384" y="516" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Deployment · HPA · PDB · NetworkPolicy · ConfigMap</text>
+  <text x="384" y="529" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">readOnlyRootFilesystem · drop ALL caps · IRSA SA</text>
+
+  <rect x="706" y="480" width="302" height="54" fill="#0f172a" stroke="#64748b" stroke-width="1" rx="6"/>
+  <text x="718" y="499" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">AWS Terraform (eu-central-2 Zurich)</text>
+  <text x="718" y="516" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">S3 Iceberg Warehouse · CMK KMS · Glue Catalog</text>
+  <text x="718" y="529" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Least-privilege EKS IRSA &amp; Snowflake ExtVol IAM</text>
+</svg>

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lakehouse-governance-plane"
+version = "0.1.0"
+description = "Cloud-native streaming data governance, Apache Iceberg lakehouse, OpenLineage provenance, OpenTelemetry observability, and MLOps drift control plane."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Jay Nair" }]
+keywords = [
+    "data-governance",
+    "apache-iceberg",
+    "streaming",
+    "openlineage",
+    "opentelemetry",
+    "duckdb",
+    "snowflake",
+    "kubernetes",
+    "helm",
+    "mlops",
+    "privacy-engineering",
+]
+dependencies = [
+    "pyiceberg[sql-sqlite,pyarrow]>=0.8.0,<1.0.0",
+    "duckdb>=1.1.0,<2.0.0",
+    "pyarrow>=17.0.0,<22.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "sqlglot>=25.0.0,<28.0.0",
+    "opentelemetry-api>=1.27.0,<2.0.0",
+    "opentelemetry-sdk>=1.27.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+gov-plane = "governance_plane.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/governance_plane"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

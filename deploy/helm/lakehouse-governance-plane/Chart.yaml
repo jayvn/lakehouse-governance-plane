@@ -1,0 +1,16 @@
+apiVersion: v2
+name: lakehouse-governance-plane
+description: Cloud-native streaming data governance, Apache Iceberg lakehouse, OpenLineage provenance & MLOps drift control plane
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - data-governance
+  - apache-iceberg
+  - openlineage
+  - opentelemetry
+  - streaming
+  - mlops
+maintainers:
+  - name: Jay Nair
+    url: https://github.com/jayvn/lakehouse-governance-plane

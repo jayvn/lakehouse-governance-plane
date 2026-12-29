@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="880" height="390" rx="12" fill="#0f172a"/>
+  <text x="28" y="34" fill="#f8fafc" font-size="17" font-weight="700">lakehouse-governance-plane — Measured End-to-End Throughput &amp; Stage Latency</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">WAL Stream -&gt; Consent/PII/k-Anon -&gt; Zero-Leak Gate -&gt; Apache Iceberg v2 + DuckDB -&gt; OpenLineage + OTel -&gt; PSI/KS Drift</text>
+
+  <!-- Left panel -->
+  <rect x="24" y="70" width="404" height="255" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="42" y="94" fill="#e2e8f0" font-size="13" font-weight="700">End-to-End Governed Throughput (events / sec)</text>
+  <line x1="56" y1="285" x2="408" y2="285" stroke="#475569" stroke-width="1"/>
+  <rect x="75" y="228.0" width="72" height="57.0" rx="5" fill="#38bdf8" opacity="0.9"/><text x="111" y="220.0" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">1,420/s</text><text x="111" y="305" text-anchor="middle" fill="#94a3b8" font-size="12">500 ev</text><rect x="190" y="112.9" width="72" height="172.1" rx="5" fill="#38bdf8" opacity="0.9"/><text x="226" y="104.9" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">4,290/s</text><text x="226" y="305" text-anchor="middle" fill="#94a3b8" font-size="12">2,000 ev</text><rect x="305" y="111.1" width="72" height="173.9" rx="5" fill="#38bdf8" opacity="0.9"/><text x="341" y="103.1" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">4,336/s</text><text x="341" y="305" text-anchor="middle" fill="#94a3b8" font-size="12">5,000 ev</text>
+
+  <!-- Right panel -->
+  <rect x="452" y="70" width="404" height="255" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="470" y="94" fill="#e2e8f0" font-size="13" font-weight="700">Pipeline Stage Latency Breakdown (ms)</text>
+  <line x1="484" y1="285" x2="836" y2="285" stroke="#475569" stroke-width="1"/>
+  <rect x="505" y="275.7" width="72" height="9.3" fill="#38bdf8"/><rect x="505" y="270.5" width="72" height="5.3" fill="#a78bfa"/><rect x="505" y="266.7" width="72" height="3.8" fill="#34d399"/><rect x="505" y="236.6" width="72" height="30.1" fill="#f59e0b"/><rect x="505" y="232.7" width="72" height="3.9" fill="#f472b6"/><text x="541" y="224.7" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">356 ms</text><text x="541" y="305" text-anchor="middle" fill="#94a3b8" font-size="12">500 ev</text><rect x="620" y="271.1" width="72" height="13.9" fill="#38bdf8"/><rect x="620" y="257.4" width="72" height="13.6" fill="#a78bfa"/><rect x="620" y="244.5" width="72" height="12.9" fill="#34d399"/><rect x="620" y="218.3" width="72" height="26.2" fill="#f59e0b"/><rect x="620" y="215.6" width="72" height="2.7" fill="#f472b6"/><text x="656" y="207.6" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">467 ms</text><text x="656" y="305" text-anchor="middle" fill="#94a3b8" font-size="12">2,000 ev</text><rect x="735" y="228.3" width="72" height="56.7" fill="#38bdf8"/><rect x="735" y="175.6" width="72" height="52.7" fill="#a78bfa"/><rect x="735" y="140.9" width="72" height="34.7" fill="#34d399"/><rect x="735" y="117.9" width="72" height="23.0" fill="#f59e0b"/><rect x="735" y="113.3" width="72" height="4.6" fill="#f472b6"/><text x="771" y="105.3" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">1154 ms</text><text x="771" y="305" text-anchor="middle" fill="#94a3b8" font-size="12">5,000 ev</text>
+
+  <!-- Legend + Governance badge bar -->
+  <rect x="24" y="338" width="832" height="36" rx="6" fill="#1e293b" stroke="#334155"/>
+  <circle cx="44" cy="356" r="5" fill="#38bdf8"/><text x="55" y="360" fill="#cbd5e1" font-size="11">WAL Poll</text>
+  <circle cx="122" cy="356" r="5" fill="#a78bfa"/><text x="133" y="360" fill="#cbd5e1" font-size="11">Govern/De-ID</text>
+  <circle cx="228" cy="356" r="5" fill="#34d399"/><text x="239" y="360" fill="#cbd5e1" font-size="11">Zero-Leak</text>
+  <circle cx="314" cy="356" r="5" fill="#f59e0b"/><text x="325" y="360" fill="#cbd5e1" font-size="11">Iceberg Commit</text>
+  <circle cx="428" cy="356" r="5" fill="#f472b6"/><text x="439" y="360" fill="#cbd5e1" font-size="11">PSI/KS Drift</text>
+  <text x="842" y="360" text-anchor="end" fill="#34d399" font-size="11" font-weight="700">0 PII Leaks | PSI 10.70 / KS 0.94 Shift Caught | 7 Snowflake DDLs Valid</text>
+</svg>

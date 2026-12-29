@@ -1,0 +1,99 @@
+version: "1.0"
+policy_id: "ch-eu-governed-lakehouse-v1"
+organization: "Alpine Telemetry Systems AG (Synthetic)"
+jurisdictions:
+  - "CH-nFADP"
+  - "EU-GDPR"
+  - "FINMA-Circular-2023-1"
+
+k_anonymity_min_k: 5
+l_diversity_min_l: 2
+late_event_watermark_seconds: 300
+quarantine_on_revoked_consent: true
+quarantine_on_unredacted_pii_in_text: true
+
+fields:
+  - name: event_id
+    classification: INTERNAL
+    action_by_purpose:
+      ml_training: KEEP
+      agentic_rag: KEEP
+      analytics_bi: KEEP
+      regulatory_audit: KEEP
+  - name: tenant_id
+    classification: INTERNAL
+    action_by_purpose:
+      ml_training: KEEP
+      agentic_rag: KEEP
+      analytics_bi: KEEP
+      regulatory_audit: KEEP
+  - name: subject_id
+    classification: CONFIDENTIAL_PII
+    action_by_purpose:
+      ml_training: PSEUDONYMIZE
+      agentic_rag: PSEUDONYMIZE
+      analytics_bi: DROP
+      regulatory_audit: PSEUDONYMIZE
+  - name: swiss_ahv
+    classification: RESTRICTED_PII
+    action_by_purpose:
+      ml_training: DROP
+      agentic_rag: DROP
+      analytics_bi: DROP
+      regulatory_audit: PSEUDONYMIZE
+  - name: iban
+    classification: RESTRICTED_PII
+    action_by_purpose:
+      ml_training: DROP
+      agentic_rag: DROP
+      analytics_bi: DROP
+      regulatory_audit: MASK_LAST4
+  - name: email
+    classification: CONFIDENTIAL_PII
+    action_by_purpose:
+      ml_training: DROP
+      agentic_rag: DROP
+      analytics_bi: DROP
+      regulatory_audit: MASK_DOMAIN
+  - name: postal_code
+    classification: QUASI_IDENTIFIER
+    action_by_purpose:
+      ml_training: GENERALIZE_PREFIX2
+      agentic_rag: GENERALIZE_PREFIX2
+      analytics_bi: GENERALIZE_PREFIX2
+      regulatory_audit: KEEP
+  - name: age_years
+    classification: QUASI_IDENTIFIER
+    action_by_purpose:
+      ml_training: GENERALIZE_DECADE
+      agentic_rag: GENERALIZE_DECADE
+      analytics_bi: GENERALIZE_DECADE
+      regulatory_audit: KEEP
+  - name: amount_chf
+    classification: CONFIDENTIAL_FINANCIAL
+    action_by_purpose:
+      ml_training: KEEP
+      agentic_rag: BUCKET_AMOUNT
+      analytics_bi: KEEP
+      regulatory_audit: KEEP
+  - name: risk_score
+    classification: INTERNAL
+    action_by_purpose:
+      ml_training: KEEP
+      agentic_rag: KEEP
+      analytics_bi: KEEP
+      regulatory_audit: KEEP
+  - name: event_notes
+    classification: FREE_TEXT_PII_RISK
+    action_by_purpose:
+      ml_training: REDACT_FREE_TEXT
+      agentic_rag: REDACT_FREE_TEXT
+      analytics_bi: REDACT_FREE_TEXT
+      regulatory_audit: REDACT_FREE_TEXT
+
+drift_thresholds:
+  psi_warn: 0.15
+  psi_critical: 0.25
+  ks_critical: 0.18
+  null_rate_max: 0.05
+  anomaly_rate_critical: 0.12
